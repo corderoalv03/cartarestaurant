@@ -63,7 +63,7 @@ body.booting .top,body.booting .stage-page{visibility:hidden;opacity:0}
 .menu-tabs button:hover{border-color:#bccac2}
 .menu-tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
 
-.stage{position:relative;flex:1 1 auto;min-height:clamp(300px,46svh,560px)}
+.stage{position:relative;isolation:isolate;z-index:0;flex:1 1 auto;min-height:clamp(300px,46svh,560px)}
 .wheel{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab;transition:opacity .25s ease;--d:400px;outline:none}
 .wheel.fading{opacity:0}
 .wheel.dragging{cursor:grabbing}
