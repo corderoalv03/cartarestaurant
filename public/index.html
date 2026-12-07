@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta</title>
+  <meta name="description" content="Carta digital con pedido a la mesa y pago con Yappy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/ui.css">
+  </head>
+<body class="booting">
+
+<!-- Inicio: el logo se dibuja y se rellena -->
+<div id="loader" class="loader" role="status" aria-live="polite" aria-label="Cargando la carta">
+  <div class="logo-stage">
+    <img id="logoFill" class="logo-layer fill" src="/img/logo-la10.png" alt="LA10 Sport &amp; Urban Lounge" decoding="async">
+  </div>
+  <button id="skip" class="ghost" type="button">Saltar</button>
+</div>
+
+<header class="top">
+  <a class="brand" href="/" id="brand">Carta</a>
+  <div class="top-right">
+    <button id="whoBtn" class="chip" type="button" hidden title="Cambiar de mesa">Mesa <span id="whoMesa"></span><span class="who-n"> · <span id="whoName"></span></span></button>
+    <button id="bell" class="bell" type="button" aria-label="Llamar al mesero" hidden>
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</button>
+    <button id="cartBtn" class="cart-btn" type="button" aria-haspopup="dialog">
+      Pedido <span id="cartCount" class="badge" aria-live="polite">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage-page" id="top">
+  <nav id="menuTabs" class="menu-tabs" role="tablist" aria-label="Menús de la carta"></nav>
+
+  <section class="stage" aria-label="Platos">
+    <div id="wheel" class="wheel fading" role="group" aria-roledescription="carrusel" aria-label="Platos. Desliza, usa las flechas o toca un plato."></div>
+    <button id="prev" class="wheel-nav prev" type="button" aria-label="Plato anterior">‹</button>
+    <button id="next" class="wheel-nav next" type="button" aria-label="Plato siguiente">›</button>
+  </section>
+
+  <section class="info fading" aria-live="polite">
+    <div class="info-text">
+      <p id="iCat" class="cat"></p>
+      <h1 id="iName"></h1>
+      <p id="iDesc" class="desc"></p>
+      <p id="iChips" class="chips"></p>
+    </div>
+    <div class="info-buy">
+      <p id="iPrice" class="price"></p>
+      <div class="info-actions">
+        <button id="addBtn" class="primary big" type="button">Agregar al pedido</button>
+        <button id="detBtn" class="ghost" type="button">Ver detalles</button>
+      </div>
+      <p class="hint">Desliza, usa las flechas o toca un plato</p>
+    </div>
+  </section>
+</main>
+
+<!-- Bienvenida: mesa y nombre -->
+<section id="welcome" class="welcome" hidden aria-labelledby="wTitle">
+  <div class="w-art" aria-hidden="true"><span id="wBrand"></span></div>
+  <form id="welcomeForm" class="w-card">
+    <h2 id="wTitle">Antes de ver la carta</h2>
+    <p class="desc">Dinos dónde estás sentado para llevarte tu pedido.</p>
+    <label>Número de mesa<input name="mesa" required maxlength="3" placeholder="Ej. 5" autocomplete="off" inputmode="numeric" pattern="[0-9]{1,3}" title="Escribe solo el número de la mesa"></label>
+    <label>Tu nombre<input name="nombre" required maxlength="40" placeholder="Cómo te llamamos" autocomplete="given-name"></label>
+    <button class="primary big" type="submit">Ver la carta</button>
+  </form>
+</section>
+
+<!-- Llamar al mesero: un toque avisa al mesero -->
+<p id="callStatus" class="call-status" role="status" hidden>Mesero avisado ✓ Enseguida te atienden</p>
+
+
+
+<!-- Detalle del plato -->
+<dialog id="detail" class="dlg" aria-labelledby="dName">
+  <div class="dlg-bar">
+    <button id="dClose" class="back" type="button"><span aria-hidden="true">←</span> Volver a la carta</button>
+  </div>
+  <div class="dlg-wrap">
+    <div class="dlg-media"><img id="dImg" alt=""><span id="dPh" class="dlg-ph" aria-hidden="true"></span></div>
+    <div class="dlg-body">
+      <p id="dCat" class="cat"></p>
+      <h2 id="dName"></h2>
+      <p id="dDesc" class="desc"></p>
+      <h3>Ingredientes</h3>
+      <ul id="dIng" class="ing-list"></ul>
+      <p id="dNote" class="note"></p>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <div class="dlg-price"><span>Precio</span><strong id="dPrice"></strong></div>
+    <button id="dAdd" class="primary big" type="button">Agregar al pedido</button>
+  </div>
+</dialog>
+
+<!-- Pedido y cuenta -->
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="dTitle">Tu pedido</h2>
+    <button id="closeDrawer" class="ghost" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="tabs2" role="tablist">
+    <button type="button" role="tab" data-dtab="pedido" class="on">Pedido</button>
+    <button type="button" role="tab" data-dtab="cuenta">Cuenta <span id="cuBadge" class="badge" hidden></span></button>
+  </div>
+
+  <section id="vPedido">
+    <ul id="cartList" class="cart-list"></ul>
+    <p id="cartEmpty" class="empty">Aún no has agregado platos. Elige uno en la carta y toca “Agregar al pedido”.</p>
+    <div id="cartFoot" hidden>
+      <p class="total-row">Total <strong id="cartTotal">$0.00</strong></p>
+      <p id="formError" class="error" role="alert"></p>
+      <button class="primary" type="button" id="sendBtn">Enviar pedido</button>
+    </div>
+  </section>
+
+  <section id="vCuenta" hidden>
+    <p id="cuEmpty" class="empty">Aún no has enviado pedidos.</p>
+    <div id="cuOrders"></div>
+    <div id="cuFoot" hidden>
+      <p class="total-row">Total <strong id="cuTotal"></strong></p>
+      <p class="total-row sm">Por pagar <strong id="cuDue"></strong></p>
+      <p id="cuMsg" class="note" role="status"></p>
+      <button id="payBtn" class="primary" type="button" hidden>Pagar cuenta</button>
+      <div id="payBox" class="paybox" hidden>
+        <fieldset>
+          <legend>Cómo pagas</legend>
+          <label class="radio"><input type="radio" name="metodo" value="yappy" checked> Yappy</label>
+          <label class="radio"><input type="radio" name="metodo" value="caja"> En caja o en la mesa</label>
+        </fieldset>
+        <div id="yappyBox" class="yappy">
+          <p>Envía <strong id="yAmount"></strong> a <strong id="yName"></strong> al número <strong id="yNumber"></strong>.</p>
+          <label>Número de confirmación de Yappy
+            <input id="yRef" maxlength="40" placeholder="Lo ves en tu comprobante" autocomplete="off">
+          </label>
+        </div>
+        <p id="payErr" class="error" role="alert"></p>
+        <button id="payConfirm" class="primary" type="button">Confirmar pago</button>
+      </div>
+    </div>
+  </section>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/ui.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

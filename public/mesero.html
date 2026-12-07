@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mesero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/staff.css">
+  <link rel="stylesheet" href="/css/ui.css">
+</head>
+<body data-role="mesero">
+  <section id="gate" class="gate">
+    <form>
+      <h1>Mesero</h1>
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+      <p id="gateErr" class="err" role="alert"></p>
+      <button class="btn go" type="submit">Entrar</button>
+    </form>
+  </section>
+  <div id="app" hidden>
+    <header>
+      <h1>Mesero</h1>
+      <nav class="tabs" aria-label="Secciones"><button class="btn" data-tab="llamados">Llamados</button><button class="btn" data-tab="entregar">Por entregar</button><button class="btn" data-tab="tomar">Tomar pedido</button></nav>
+      <button id="logout" class="btn" type="button">Salir</button>
+    </header>
+    <main id="main"></main>
+  </div>
+  <dialog id="custom"><h2 id="cuName"></h2><div id="cuList"></div><div class="row" style="margin-top:12px"><button id="cuAdd" class="btn go" type="button">Agregar</button><form method="dialog"><button class="btn">Cancelar</button></form></div></dialog>
+  <script src="/js/ui.js"></script>
+  <script src="/js/staff.js"></script>
+</body>
+</html>

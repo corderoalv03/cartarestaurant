@@ -1,0 +1,12 @@
+{
+  "name": "carta-restaurante",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carta de restaurante con pedidos a cocina y caja, pago Yappy y control de platos agotados",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2" }
+}
